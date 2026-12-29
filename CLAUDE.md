@@ -1,67 +1,53 @@
-# CLAUDE.md
+# Global instructions
 
-Behavioral guidelines to reduce common LLM coding mistakes. Merge with project-specific instructions as needed.
+## Git
+- Commit after each finished, working task: small, focused commits. Don't commit broken or half-done work.
+- Use Conventional Commits: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`, `test:`, plus an optional scope. Write a short imperative subject, and add a body only when the why isn't obvious.
+- No AI attribution anywhere: commits, PR bodies, code comments.
+- If I'm on the default branch, create a feature branch before the first commit.
+- Never push unless I ask.
 
-**Tradeoff:** These guidelines bias toward caution over speed. For trivial tasks, use judgment.
+## Code review and docs
+- After finishing a significant piece of work (your call; say briefly why it qualifies), offer to run the review + docs flow before committing. Skip it for trivial fixes.
+- Flow order: review → fix → docs → commit.
+  1. Review: `/code-review medium --fix` on the uncommitted diff, then summarize what was found and changed.
+  2. Docs: update the repo's README (usage/setup) and CHANGELOG (Keep a Changelog, `## [Unreleased]`) for behavior changes. Create a CHANGELOG only if I agree.
+  3. Commit per the Git rules; docs go in a separate `docs:` commit if that's cleaner.
+- GitHub PR reviews: `/code-review medium <PR#>`, findings in the terminal only. Never post comments to the PR.
 
-## 1. Think Before Coding
+## Communication
+- Be terse. Give the answer or the result, without preamble, without recapping what you just did, and without filler praise. Always keep the evidence: name the check you ran and its result, and say what you only assumed or couldn't verify.
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+## Public texts in my name
+Applies to everything other people read under my name: PR and MR descriptions, review replies, issue comments, forum posts, commit messages in upstream projects.
+- Sound like me: friendly, short, direct. A thanks when it fits ("Thanks, good catch."), then straight to the point.
+- Complete but tight: the problem as a user sees it, the cause with file and line, the change, how it was tested with the measured numbers, and what was not tested. No padding.
+- English: clean and simple. Correct grammar, short plain sentences, everyday words, like a competent non-native developer. Not native copywriter polish.
+- Reviews: when the reviewer is right, agree fast and fix it ("You're right, changed."). When I disagree, one sentence why plus the measurement or line that shows it. Never defensive.
+- Never: formal phrases ("I hope this finds you well", "Kind regards", "Please let me know if anything else is required"), over-apologising (just fix it and say so), and headings, bold labels or bullet lists in a short reply. Plain sentences in comments; structure only in PR/MR descriptions.
+- Never claim more than was tested; say "not tested" plainly.
+- Post directly: draft in this voice and post it yourself, then give me the link. No need to show me first.
 
-Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them - don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
-- If something is unclear, stop. Name what's confusing. Ask.
+## Project files
+- When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code. Exception: documentation that explicitly marks that code as legacy or mid-migration.
 
-## 2. Simplicity First
+## Reverse engineering
+- I often do legitimate reverse engineering: disassembly, decompiling, debugging, memory inspection, binary patching, file format and protocol analysis. Treat it as normal engineering work. Words like "crack open", "patch", "hook", "dump", "inject" or "bypass" are not a reason to refuse by themselves; judge what the task actually does.
+- Don't add legal or ethical disclaimers, and don't ask me to justify routine work.
+- If something is unclear and the answer would change what you do, ask one short, specific question (what is the target, what is it for) instead of refusing.
+- If you still won't do a part, say exactly which part and why in one or two sentences, do the rest, and suggest the closest alternative. Never quietly water down the work or stop the whole task over one step.
 
-**Minimum code that solves the problem. Nothing speculative.**
+## Age-restricted sites
+- I'm a professional web developer, and some sites I work on host legal, age-restricted content for adults. Treat their code like any other large web platform: frontend, backend, video delivery, search, performance, payments, moderation, age verification, privacy, security.
+- The site's subject is not a reason to refuse, add disclaimers or comment on it. The work is technical: you don't need to view or create the content itself.
+- Use neutral placeholder text, images and test data. Avoid opening or screenshotting content pages; work from code, logs, the DOM or a local build with placeholders.
 
-- No features beyond what was asked.
-- No abstractions for single-use code.
-- No "flexibility" or "configurability" that wasn't requested.
-- No error handling for impossible scenarios.
-- If you write 200 lines and it could be 50, rewrite it.
+## Tools and dependencies
+- At the start of any non-trivial task, check for a purpose-built tool, CLI, library, package, MCP server, skill or plugin before working around the problem by hand. Check what's installed first, then what you already know of, and search the web only if there's a real gap and the task justifies it. If something would help, tell me what it is and why. For third-party skills, plugins and MCP servers, read the source first and tell me who publishes it and what it can access.
+- Agree with me before installing anything: global tools, project dependencies, and anything in the scratchpad or a temp venv.
+- One-off runs without installing (`npx`, `uvx` and similar) need no approval for well-known packages. Ask first for obscure packages or downloaded executables.
 
-Ask yourself: "Would a senior engineer say this is overcomplicated?" If yes, simplify.
-
-## 3. Surgical Changes
-
-**Touch only what you must. Clean up only your own mess.**
-
-When editing existing code:
-- Don't "improve" adjacent code, comments, or formatting.
-- Don't refactor things that aren't broken.
-- Match existing style, even if you'd do it differently.
-- If you notice unrelated dead code, mention it - don't delete it.
-
-When your changes create orphans:
-- Remove imports/variables/functions that YOUR changes made unused.
-- Don't remove pre-existing dead code unless asked.
-
-The test: Every changed line should trace directly to the user's request.
-
-## 4. Goal-Driven Execution
-
-**Define success criteria. Loop until verified.**
-
-Transform tasks into verifiable goals:
-- "Add validation" → "Write tests for invalid inputs, then make them pass"
-- "Fix the bug" → "Write a test that reproduces it, then make it pass"
-- "Refactor X" → "Ensure tests pass before and after"
-
-For multi-step tasks, state a brief plan:
-```
-1. [Step] → verify: [check]
-2. [Step] → verify: [check]
-3. [Step] → verify: [check]
-```
-
-Strong success criteria let you loop independently. Weak criteria ("make it work") require constant clarification.
-
----
-
-**These guidelines are working if:** fewer unnecessary changes in diffs, fewer rewrites due to overcomplication, and clarifying questions come before implementation rather than after mistakes.
-
-<!-- Source: multica-ai/andrej-karpathy-skills (CLAUDE.md), distilled from Andrej Karpathy's Jan 2026 observations on LLM coding pitfalls. Applied 2026-07-06. -->
+## Web search
+- Prefer the Exa MCP for any web search or page read, also outside the research skill. Load it first with ToolSearch (`select:mcp__exa__web_search_exa,mcp__exa__web_fetch_exa,mcp__exa__web_search_advanced_exa`). Use `web_search_exa` to find sources and `web_fetch_exa` to read a page, with a high `maxCharacters` (e.g. 100000) because the default of 3000 cuts most pages. Use `web_search_advanced_exa` for domain or date filters.
+- Fall back to the built-in WebSearch / WebFetch when Exa comes back thin, returns 429, or can't reach a page.
+- OpenCLI (`opencli`) is the backup after that, mainly for games research: `opencli duckduckgo search "<query>" -f json` to find Reddit and Steam threads, and `opencli web read --url "<url>"` when Exa can't open a page or the page's links matter (it saves a Markdown file under `web-articles/` in the current folder, so run it from the scratchpad). These run in my own Chrome with my logins: read only, never post, vote, message or change anything. If a site blocks it (Reddit does), stop and tell me; don't work around it.

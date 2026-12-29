@@ -20,7 +20,7 @@ The Markdown and JS pieces are shared.
 
 | File | What it does |
 |------|--------------|
-| `CLAUDE.md` | Global behavioral guidelines — think-before-coding, simplicity, surgical changes, goal-driven execution. Distilled from Andrej Karpathy's Jan 2026 notes on LLM coding pitfalls. |
+| `CLAUDE.md` | My global instructions: git and commit rules, review + docs flow, communication style, public texts in my name, reverse engineering and age-restricted work, tools and dependencies, web search. These are personal, so adapt them before using. |
 | `statusline.sh` / `statusline.ps1` | One-line statusline: `📁 dir · 🌿 branch · 🧠 model · 📊 context bar · 💰 cost · ⏱ duration`. The context bar is **1M-context-aware** (auto-detects `[1m]` model variants) and shifts green→yellow→red as it fills. |
 | `hooks/skill-forced-eval-hook.sh` | `UserPromptSubmit` hook that injects a mandatory skill-activation sequence — evaluate every available skill, then actually *call* `Skill()` instead of just thinking about it. Payload is verbatim from [spences10/svelte-claude-skills](https://github.com/spences10/svelte-claude-skills/blob/main/.claude/hooks/skill-forced-eval-hook.sh). **`.sh` on every platform, Windows included.** |
 | `settings.json` | Wires up the statusline and the hook. The two commands are `__STATUSLINE__` / `__HOOK_SKILL_EVAL__` placeholders that each installer resolves to the right script for the platform. |
