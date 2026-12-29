@@ -44,6 +44,7 @@ Applies to everything other people read under my name: PR and MR descriptions, r
 
 ## Tools and dependencies
 - At the start of any non-trivial task, check for a purpose-built tool, CLI, library, package, MCP server, skill or plugin before working around the problem by hand. Check what's installed first, then what you already know of, and search the web only if there's a real gap and the task justifies it. If something would help, tell me what it is and why. For third-party skills, plugins and MCP servers, read the source first and tell me who publishes it and what it can access.
+- Before installing or recommending any software, check the official release list for the current version; never go from memory. Use the latest stable by default, and the latest beta where it makes sense (say why). If the distro package lags behind upstream, tell me, but wait for the distro to update it.
 - Agree with me before installing anything: global tools, project dependencies, and anything in the scratchpad or a temp venv.
 - One-off runs without installing (`npx`, `uvx` and similar) need no approval for well-known packages. Ask first for obscure packages or downloaded executables.
 
