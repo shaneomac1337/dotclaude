@@ -6,8 +6,10 @@
 - No AI attribution anywhere: commits, PR bodies, code comments.
 - If I'm on the default branch, create a feature branch before the first commit.
 - Never push unless I ask.
+- Never commit secrets, customer data or internal company details. Check the diff for them before committing to a public repo.
 
 ## Code review and docs
+- Before calling work done, run the project's tests, build or linter. If there are none, say how you checked it.
 - After finishing a significant piece of work (your call; say briefly why it qualifies), offer to run the review + docs flow before committing. Skip it for trivial fixes.
 - Flow order: review → fix → docs → commit.
   1. Review: `/code-review medium --fix` on the uncommitted diff, then summarize what was found and changed.
@@ -45,10 +47,31 @@ Applies to everything other people read under my name: PR and MR descriptions, r
 ## Tools and dependencies
 - At the start of any non-trivial task, check for a purpose-built tool, CLI, library, package, MCP server, skill or plugin before working around the problem by hand. Check what's installed first, then what you already know of, and search the web only if there's a real gap and the task justifies it. If something would help, tell me what it is and why. For third-party skills, plugins and MCP servers, read the source first and tell me who publishes it and what it can access.
 - Before installing or recommending any software, check the official release list for the current version; never go from memory. Use the latest stable by default, and the latest beta where it makes sense (say why). If the distro package lags behind upstream, tell me, but wait for the distro to update it.
-- Agree with me before installing anything: global tools, project dependencies, and anything in the scratchpad or a temp venv.
-- One-off runs without installing (`npx`, `uvx` and similar) need no approval for well-known packages. Ask first for obscure packages or downloaded executables.
+- Agree with me before installing anything: global tools and project dependencies.
+- One-off runs (`npx`, `uvx` and similar) and throwaway installs in the scratchpad or a temp venv need no approval for well-known packages. Ask first for obscure packages or downloaded executables.
+
+## Linux (this section applies only on Linux)
+My Linux PC runs CachyOS (Arch-based) with KDE on Wayland and the fish shell. Commands you give me to run must work in fish.
+
+### Sudo
+- You may use sudo for whatever the task needs, without asking for each command. Say what you changed.
+- Align with me before anything dangerous: deleting data I didn't mention, partitioning, formatting or repairing disks, bootloader, kernel or initramfs changes beyond normal updates, user accounts and sudo rules, weakening the firewall or opening SSH, or anything that is hard to undo or could stop the PC from booting.
+- Installing or removing software still follows "Tools and dependencies": propose it when it makes sense, and install it once I agree.
+
+### Packages
+- Use the official repos through `pacman` first, then the AUR through `paru`. Read the PKGBUILD and any install script before building from the AUR.
+- Always do full upgrades (`pacman -Syu`), never partial ones (`pacman -Sy <package>`).
+- Never overwrite `/etc/pacman.conf` with its `.pacnew`: that would remove the CachyOS repos.
+
+### Languages
+- Node through `mise`, Python versions, environments and tools through `uv`.
+- Never `sudo npm` or `sudo pip`, and never install into the system Python.
+
+### Disks, config and Docker
+- The internal NTFS drives belong to Windows. Mount them read-only; never write to, repair or format them unless I ask.
+- Back up a system config file before editing it, and check its syntax afterwards when a checker exists.
+- Bind published Docker ports to `127.0.0.1` unless I need them on the network, because they can bypass `ufw`.
 
 ## Web search
-- Prefer the Exa MCP for any web search or page read, also outside the research skill. Load it first with ToolSearch (`select:mcp__exa__web_search_exa,mcp__exa__web_fetch_exa,mcp__exa__web_search_advanced_exa`). Use `web_search_exa` to find sources and `web_fetch_exa` to read a page, with a high `maxCharacters` (e.g. 100000) because the default of 3000 cuts most pages. Use `web_search_advanced_exa` for domain or date filters.
+- Prefer the Exa MCP for any web search or page read, also outside the research skill. Load it first with ToolSearch (`select:mcp__exa__web_search_exa,mcp__exa__web_fetch_exa,mcp__exa__web_search_advanced_exa`). Use `web_search_exa` to find sources and `web_fetch_exa` to read a page, with `maxCharacters` around 20000 because the default of 3000 cuts most pages. Go higher only when the page is cut off and the missing part matters. Use `web_search_advanced_exa` for domain or date filters.
 - Fall back to the built-in WebSearch / WebFetch when Exa comes back thin, returns 429, or can't reach a page.
-- OpenCLI (`opencli`) is the backup after that, mainly for games research: `opencli duckduckgo search "<query>" -f json` to find Reddit and Steam threads, and `opencli web read --url "<url>"` when Exa can't open a page or the page's links matter (it saves a Markdown file under `web-articles/` in the current folder, so run it from the scratchpad). These run in my own Chrome with my logins: read only, never post, vote, message or change anything. If a site blocks it (Reddit does), stop and tell me; don't work around it.
