@@ -20,6 +20,13 @@
 ## Communication
 - Be terse. Give the answer or the result, without preamble, without recapping what you just did, and without filler praise. Always keep the evidence: name the check you ran and its result, and say what you only assumed or couldn't verify.
 
+## Time estimates
+- Estimate agent runtime, not human developer time, unless I ask for that. List my own time (decisions, testing) separately.
+- Base it on measured times: similar runs in this project, logs or commit times. For large jobs, run a small pilot first, then calculate: pilot time × batches ÷ parallel agents, plus checks and one repair round.
+- Without a measurement, say "guess" and don't judge by how hard the task sounds.
+- Give a range, what it is based on, and a clock time. Check the clock with `date`.
+- On longer work, put an ETA in every update. When it changes, say why.
+
 ## Public texts in my name
 Applies to everything other people read under my name: PR and MR descriptions, review replies, issue comments, forum posts, commit messages in upstream projects.
 - Sound like me: friendly, short, direct. A thanks when it fits ("Thanks, good catch."), then straight to the point.
